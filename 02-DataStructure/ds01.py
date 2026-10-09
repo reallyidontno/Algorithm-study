@@ -8,8 +8,8 @@
 
 파이썬의 List는: 동적 배열
 메모리 공간에 값이 아닌 객체에 대한 참조가 저장됨
+"""
 
-ex)
 a= [1,2,3]
 b= a
 b.append(5)
@@ -22,10 +22,13 @@ a[1].append(5)
 print('a: ', a)
 print('b: ', b)
 
+"""
                 #이중 연결 리스트
 하나의 노드가 두 개의 링크 필드를 갖는 연결 리스트
 헤드노드: 데이터를 갖지 않고 단지 삽입, 삭제를 간단하게 하기 위함, 헤드 포인터와는 다름, 공백상테에서는 헤드노드만 존재
 ex)
+"""
+
 class DListNode:
     def __init__(self, data=None):
         self.data = data
@@ -69,11 +72,10 @@ n3 = L.insert(n2, 30)
 L.print_list()
 L.delete(n2)
 
+"""
 #파이썬 Stack   LIFO
 push-> apend(), pop-> pop(), top-> stack[-1], isEmpty-> len(stack)==0 or not stack
 pop()은 리스트의 마지막 요소를 보여주고 제거
-
-
 """
 
 import token
@@ -112,12 +114,12 @@ def infix_to_postfix(self, expression):
     return ' '.join(self.output)
 
 # 사용 예시
-'''
+
 if __name__ == "__main__":
     expression = "3.5+5*(2^3-40.11)^(2+1*2.0)-8.5"
     postfix = infix_to_postfix(expression)
     print((postfix))
-'''
+
 """
                 #       큐 FIFO
 파이썬으로 큐 구현: collections.deque 사용
@@ -126,5 +128,4 @@ append() -> enqueue, popleft() -> dequeue, front -> queue[0], isEmpty -> len(que
 원형 큐 : 공백/포화상태 구분을 위해 한칸은 비워둠
 링크드 큐 : 연결리스트로 구현, 포화상태 없음, 동적할당 가능
 우선순위 큐 : 우선순위에 따라 처리, 힙으로 구현 가능
-
 """
