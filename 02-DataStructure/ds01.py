@@ -30,6 +30,7 @@ ex)
 """
 
 class DListNode:
+    #초기 헤드노드 생성
     def __init__(self, data=None):
         self.data = data
         self.llink = None
@@ -77,7 +78,45 @@ L.delete(n2)
 push-> apend(), pop-> pop(), top-> stack[-1], isEmpty-> len(stack)==0 or not stack
 pop()은 리스트의 마지막 요소를 보여주고 제거
 """
+# Stack 생성
+stack = []
+# Push
+stack.append(10)
+stack.append(20)
+stack.append(30)
+print(stack) # [10, 20, 30]
+# Top / Peek
+print(stack[-1]) # 30
+# Pop
+data = stack.pop()
+print(data) # 30
+print(stack) # [10, 20]
+# Empty 확인
+if not stack:
+    print("Stack is empty")
+else:
+    print("Stack is not empty")
 
+#괄호 검사
+def check_brackets(expression):
+    stack = []
+    match_table = {')': '(', '}': '{', ']': '['}
+    
+    for char in expression:
+        if char in "({[":
+            stack.append(char)
+        elif char in ")}]":
+            if not stack or stack[-1] != match_table[char]:
+                return "오류"
+            stack.pop()
+    if stack:
+        return "오류"
+    return "성공"
+user_input = input("검사할 수식을 입력하세요: ")
+result = check_brackets(user_input)
+print(f"결과: {result}")
+
+# Infix to Postfix 변환
 import token
 
 def precedence(self, op):
@@ -129,3 +168,17 @@ append() -> enqueue, popleft() -> dequeue, front -> queue[0], isEmpty -> len(que
 링크드 큐 : 연결리스트로 구현, 포화상태 없음, 동적할당 가능
 우선순위 큐 : 우선순위에 따라 처리, 힙으로 구현 가능
 """
+from collections import deque
+# Queue 생성
+queue = deque()
+# Enqueue
+queue.append(10)
+queue.append(20)
+queue.append(30)
+print(queue)
+# deque([10, 20, 30])
+# Peek (Front 확인)
+print(queue[0])
+# 10
+# Dequeue
+data = queue.popleft()
