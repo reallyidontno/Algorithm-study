@@ -189,8 +189,8 @@ def infix_to_postfix(self, expression):
                 self.output.append(self.stack.pop())
             self.stack.pop() # pop '('
         else: # Operator
-            while self.stack and self.stack[-1] != '(' and (self.precedence(self.stack[-1]) > self.precedence(token) if token == '^' else self.precedence(self.stack[-1]) >= self.precedence(token)): 
-                #스택이 차있고, 연산자가 연속으로 '^'였다면 pop안함, 단독으로 '^' 였다면 pop  
+            while self.stack and self.precedence(self.stack[-1]) >= self.precedence(token) and token != '^':
+                #스택이 차있고,    스택 연산자의 우선도가 앞의 연산자의 우선도 이상이고, 방금들어온token이 ^이 아니면
                 self.output.append(self.stack.pop())
             self.stack.append(token)
     while self.stack:

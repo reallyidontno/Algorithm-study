@@ -54,7 +54,7 @@ s.lstrip()  # 'It needs to be stripped.   \n \n \t'
 #   .split() 으로 문자열 나누기 가능, 괄호 안에 구분자 넣으면 됨
 #   .join() 으로 문자열 합치기 가능, 괄호 안에 문자열, .좌측에 합칠 이음자
 
-"""     set은 중복 허용X, 순서 유지X 
+#     set은 중복 허용X, 순서 유지X 
 set1 = set()
 print(type(set1))
 set1 = {1, 2, 3}
@@ -75,15 +75,13 @@ set1.remove(3) # KeyError
 set1.remove(2) # set1 = {4, 5}
 set2 = set1.copy() # set2 = {4, 5}
 set1.clear() # set1 = {}
-"""
-"""
+
 def myFun(arg1, **kwargs):
     print(arg1)
     for k, v in kwargs.items():
         print(f"{k} == {v}")
 myFun("Hi", first='Python', mid='is', last='Fun')
-"""
-"""
+
 def myFun(arg, *args, **kwargs):
     print(arg)
     for x in args:
@@ -94,8 +92,8 @@ def myFun(arg, *args, **kwargs):
 myFun(100, 1, 2, 3, 4, 5, key1='best', key2='good', key3= 'bad')
 myFun(100, 1, 2, 3, 4, 5)
 myFun(100, key1='best', key2='good', key3='bad')
-"""
-"""
+
+
 def myFun(arg, *args, **kwargs):
     print('SIMPLE', arg)
     for x in args:
@@ -107,7 +105,7 @@ args= ("Geeks", "for", "Geeks")
 myFun(*args)
 kwargs= {"arg1": "Geeks", "arg2": "for", "arg3": "Geeks"}
 myFun(100, **kwargs)
-"""
+
 
 #Arguments 순서 Positional, *args, Keyword, **kwargs
 
