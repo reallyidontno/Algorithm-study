@@ -1,6 +1,5 @@
 #   copy & deepcopy 차이예제
 import copy
-import token
 
 list1 = [1, 2, [3, 4]]
 list2 = list1[:]            # 얕은 복사  [시작:끝:간격]   [::-1] 하면 뒤집기 가능
@@ -8,6 +7,7 @@ o = [1, [2, 3], 4]
 s = copy.copy(o)                #copy는 내부 객체까지 새로 생성하지 않고 공유
 d = copy.deepcopy(o)            #deepcopy는 내부 객체까지 새로 생성
 o[1][0] = 200
+print(o)    # [1, [200, 3], 4]
 print(s)    # [1, [200, 3], 4]  
 print(d)    # [1, [2, 3], 4]
 
@@ -15,6 +15,7 @@ o = {'a': 1, 'b': [2, 3]}
 s = copy.copy(o)
 d = copy.deepcopy(o)
 o['b'].append(100)
+print(o)    # {'a': 1, 'b': [2, 3 ,100]}
 print(s)    # {'a': 1, 'b': [2, 3, 100]}
 print(d)    # {'a': 1, 'b': [2, 3]} 
 
@@ -25,6 +26,7 @@ o = MyClass([1, 2, 3])
 s = copy.copy(o)
 d = copy.deepcopy(o)
 o.value.append(100)
+print(o.value)  # [1, 2, 3, 100]
 print(s.value)  # [1, 2, 3, 100]
 print(d.value)  # [1, 2, 3]
 
@@ -46,7 +48,7 @@ print('b: ', b)     # [[1, 2], [3, 4], 5]
 b= a[:]
 a[1].append(5)
 print('a: ', a)     # [[1, 2], [3, 4, 5]]
-print('b: ', b)     # [[1, 2], [3, 4, 5]]  # [n]을 직접 건들경우 값이 바뀜
+print('b: ', b)     # [[1, 2], [3, 4, 5]]  # array[n]을 직접 건들경우 값이 바뀜
 
 a= [[1, 2], [3, 4]]
 b= copy.deepcopy(a)
@@ -77,9 +79,9 @@ print(line)  # 'Hello~World~Python'
 #  sort()  list 정렬, reverse=True 내림차순, key=함수명 정렬 기준
 
 mylist=                                                [["co", 1, "Q"], ["bar", 0, "Z"], ["after", 3, "X"], ["data", 2, "Y"]]
+print(mylist)                                        # [['co', 1, 'Q'], ['bar', 0, 'Z'], ['after', 3, 'X'], ['data', 2, 'Y']]
 sortlist= sorted(mylist)  # = mylist.sort()            [['after', 3, 'X'], ['bar', 0, 'Z'], ['co', 1, 'Q'], ['data', 2, 'Y']]
 print(sortlist)                                      # [['after', 3, 'X'], ['bar', 0, 'Z'], ['co', 1, 'Q'], ['data', 2, 'Y']]
-print(mylist)                                        # [['co', 1, 'Q'], ['bar', 0, 'Z'], ['after', 3, 'X'], ['data', 2, 'Y']]
 print(sorted(mylist, reverse=True))                  # [['data', 2, 'Y'], ['co', 1, 'Q'], ['bar', 0, 'Z'], ['after', 3, 'X']]
 print(sorted(mylist, key=lambda  x:x[1]))            # [['bar', 0, 'Z'], ['co', 1, 'Q'], ['data', 2, 'Y'], ['after', 3, 'X']]
 print(sorted(mylist, key=lambda  x:len(x[0])))       # [['co', 1, 'Q'], ['bar', 0, 'Z'], ['data', 2, 'Y'], ['after', 3, 'X']]
@@ -108,14 +110,13 @@ class Myclass:
     
     def __truediv__(self, other):
         x = self.x / other.x                                # 나누기 연산자 / 를 오버로딩, self.x / other.x, self.y / other.y를 계산
-        y = self.y / other.y
-        return MyClass(x, y)
+        y = self.y / other.y                                # 실제 정수 반환 2.4 ,2.7 등
+        return MyClass(x, y)                                # floordiv이 었다면 내림해서 반환
 
 p1 = Myclass(1, 2)
 p2 = Myclass(3, 4)
-print(p1 + p2)  # (4, 6)  __add__() 메서드 호출, 새로운 Myclass 객체 반환
+print(p1 + p2)       # (4, 6)  __add__() 메서드 호출, 새로운 Myclass 객체 반환          print(p1.__add__(p2)) 같은거
 p3 = p1.__add__(p2)  # p1 + p2와 동일   
-
 
 #################################################################################################
 
@@ -157,7 +158,7 @@ L = DoublyLinkedList()
 n1 = L.insert(L.head, 10)
 n2 = L.insert(n1, 20)
 n3 = L.insert(n2, 30)
-L.print_list()
+L.print_list()      # 10 20 30
 L.delete(n2)
 
 
@@ -189,7 +190,7 @@ def infix_to_postfix(self, expression):
                 self.output.append(self.stack.pop())
             self.stack.pop() # pop '('
         else: # Operator
-            while self.stack and self.precedence(self.stack[-1]) >= self.precedence(token) and token != '^':
+            while self.stack and self.precedence(self.stack[-1]) >= self.precedence(token) and token != '^':    
                 #스택이 차있고,    스택 연산자의 우선도가 앞의 연산자의 우선도 이상이고, 방금들어온token이 ^이 아니면
                 self.output.append(self.stack.pop())
             self.stack.append(token)
@@ -199,19 +200,18 @@ def infix_to_postfix(self, expression):
     return ' '.join(self.output)
 
 
-##############################################################################################################
+'''##############################################################################################################
 
-'''   tree 용어
+  tree 용어
 노드의 차수 : 노드의 자식 수
 트리의 차수 : 트리에서 노드의 최대 차수
 레벨 : 트리의 각층 번호
 높이 : 트리의 최대 레벨
 path : 루트 노드에서 특정 노드까지의 경로(B-D-F)
 노드의 깊이 : 루트 노드에서 해당 노드까지의 경로 길
-'''
 
 
-##############################################################################################################
+'''##############################################################################################################
 
 #  완전 이진 트리
 def tree_to_array(root):
@@ -264,5 +264,4 @@ Merge sort : 반으로 나누고 정렬후 합치기, O(nlogn)
 
 Heap sort : 힙 구조를 이용한 정렬, O(nlogn)
 추가하는데 n , 삭제하는데 logn의 시간이 걸리므로 총 nlogn
-
 '''
