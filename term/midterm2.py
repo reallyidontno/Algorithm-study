@@ -22,7 +22,7 @@ class TreeNode:
 class BST:
     def __init__(self):
         self.root = None
-        
+
     # INSERT
     def insert(self, key):
         self.root = self._insert_recursive(self.root, key)
@@ -30,17 +30,16 @@ class BST:
     def _insert_recursive(self, node, key):
         # 빈 위치에 새로운 노드 삽입
         if node is None:
-            return TreeNode(key)
+            return TreeNode(key)            # 실제 삽입은 여기서 이루어짐
 
         if key < node.key:
-            node.left = self._insert_recursive(node.left, key)
+            node.left = self._insert_recursive(node.left, key)  # 재귀적으로 왼쪽 subtree 탐색
 
         elif key > node.key:
-            node.right = self._insert_recursive(node.right, key)
+            node.right = self._insert_recursive(node.right, key)    # 재귀적으로 오른쪽 subtree 탐색
 
-        # 중복 key는 삽입하지 않음
-        return node
-    
+        return node        # 중복 key는 삽입하지 않음
+
     # DELETE
     def delete(self, key):
         self.root = self._delete_recursive(self.root, key)
@@ -49,6 +48,7 @@ class BST:
         # 삭제할 노드가 없는 경우
         if node is None:
             return None
+
         # 삭제할 key 탐색
         if key < node.key:
             node.left = self._delete_recursive(node.left, key)
@@ -65,13 +65,9 @@ class BST:
             if node.right is None:
                 return node.left
             # Case 3: 자식이 두 개인 경우
-            # 오른쪽 subtree에서 가장 작은 값(successor)을 찾음
-            successor = self._find_min(node.right)
-            # successor의 값을 현재 노드로 복사
-            node.key = successor.key
-            # successor 노드 삭제
-            node.right = self._delete_recursive(node.right, successor.key)
-
+            successor = self._find_min(node.right)       # 오른쪽 subtree에서 가장 작은 값(successor)을 찾음
+            node.key = successor.key                     # successor의 값을 현재 노드로 복사
+            node.right = self._delete_recursive(node.right, successor.key)  # successor 노드 삭제
         return node
     
     # Minimum node
@@ -151,7 +147,7 @@ delete underflow발생시 1. 형제의 도움, 2. 부모의 도움, 3. 형제와
 hash function h(x) / 입력원소가 hash table에 골고루 저장되도록 함, 계산이 간단해야함 -> division method, multiplication method, digits folding
 division method: h(x) = x mod m, m은 prime number
 multiplication method: h(x) = (m * (xA mod 1), 0< A < 1, m은 주로 2^p
-digits folding: string을 ascii code로 바꾸고 값을 다 더함  -> 최대 11bit, hashtable은 14bit -> 부족함
+digits folding: string을 ascii code로 바꾸고 값을 다 더함 , 단점: 문자열 길이가 길어지면 충돌 발생 가능성 높음, 해시값이 특정 작은 범위에 몰려 Collision 발생 가능성 높음
 
 collison: hashtable의 한 주소를 두고 2개 이상의 원소가 저장될 때 발생, 해결방법: open addressing, chaining
 chaining: linked list를 이용하여 충돌 해결, 장점: delete 용이, 단점: linked list의 공간낭비, linear search 발생
