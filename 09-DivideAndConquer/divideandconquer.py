@@ -43,5 +43,4 @@ def ThueMorse(idx):
         return ThueMorse(idx//2)
     else:            // 홀
         return 1 - ThueMorse(idx//2)
-
 """

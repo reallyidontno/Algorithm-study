@@ -85,5 +85,4 @@ DP ver O(n^3)
   누적합
    각 위치마다 누적합을 계산
     Msum(x, y) = Msum(x,y-1)+ Msum(x-1,y)-Msum(x-1,y-1)+ data[x,y] 
-
 '''

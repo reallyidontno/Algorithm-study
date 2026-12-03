@@ -1,4 +1,4 @@
-"""def check_brackets(expression):
+def check_brackets(expression):         # 괄호 검사
     stack = []
     match_table = {')': '(', '}': '{', ']': '['}
     
@@ -15,8 +15,7 @@
 user_input = input("검사할 수식을 입력하세요: ")
 result = check_brackets(user_input)
 print(f"결과: {result}")
-"""
-'''
+
 import copy
 
 class MyClass:
@@ -30,7 +29,6 @@ o.value.append(100)
 print(o.value)
 print(s.value)
 print(d.value)
-'''
 
 #             copy예제들
 import copy

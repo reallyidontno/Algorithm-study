@@ -11,6 +11,4 @@ case(B): sibling->red, parent <- black 마커, black 마커가 red를 만나면 
 case(D): sibling->red, parent->black, child of sibling->black, left rotate(sibling을 parent위로)
 
 search = insert = delete = min/max = O(logn)
-
-
 """

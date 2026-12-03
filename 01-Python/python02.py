@@ -1,17 +1,17 @@
 #sort 
-"""
+
 mylist= [["co", 1, "Q"], ["bar", 0, "Z"], ["after", 3, "X"], ["data", 2, "Y"]]
-sortlist= sorted(mylist)  -> 젤 첫번째 요소 기준으로 정렬, 두번째 요소 기준으로 정렬하고 싶으면 key=lambda x: x[1] 넣으면 됨
+sortlist= sorted(mylist) # -> 젤 첫번째 요소 기준으로 정렬, 두번째 요소 기준으로 정렬하고 싶으면 key=lambda x: x[1] 넣으면 됨
 print(sortlist)
 print(mylist)
 mylist.sort()
 print(mylist)
 
-print(sorted(mylist, reverse=True))             순서 반대
-print(sorted(mylist, key=lambda x:x[1]))        두번 째 요소 기준으로 정렬
-print(sorted(mylist, key=lambda  x:x[1], x[0])) 두번 째 요소 기준으로 정렬하고, 두번째 요소가 같으면 첫번째 요소 기준으로 정렬
-print(sorted(mylist, key=lambda x:len(x[0])))   첫번 째 요소의 길이 기준으로 정렬
-"""
+print(sorted(mylist, reverse=True))             #순서 반대
+print(sorted(mylist, key=lambda x:x[1]))        #두번 째 요소 기준으로 정렬
+print(sorted(mylist, key=lambda  x:x[1], x[0])) #두번 째 요소 기준으로 정렬하고, 두번째 요소가 같으면 첫번째 요소 기준으로 정렬
+print(sorted(mylist, key=lambda x:len(x[0])))   #첫번 째 요소의 길이 기준으로 정렬
+
 
 #class 객체를 찍어내는 틀, 설계도
 """
@@ -131,7 +131,4 @@ myDict= { k:v for(k,v) inzip(keys, values)}
 #normal way to create dictionary
 myDict= dict(zip(keys, values)) 
 print (myDict)
-
-
-
 """

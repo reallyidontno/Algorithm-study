@@ -21,7 +21,4 @@ Delete시 값을 아예 지우면 안되고 deleted마커 사용해야함
 hash table의 공간 사용률이 70~80%에 이르면 성능 저하가 일어나므로 rehashing 필요
 
 파이썬의 Dictionary는 hash table사용, key의 자료형에 따라 hash function 다르게 사용, Collision시 open addressing으로 해결
-
-
-
 """

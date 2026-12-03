@@ -12,5 +12,4 @@ Key k개, branch k+1개
 언더플로우 발생 시, 형제에게 도움을 받고 그거마저 안되면 형제와 병합(부모에서 값 하나 가져오고), 부모노드에서 언더플로우 발생시 반복.
 
 Btree는 항상 balanced, search=delete=insert = O(h)=O(logdn) / h = logdn, d= 노드의 자식 수
-
 """
